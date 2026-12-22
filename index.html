@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Apporta, le relevé des entreprises qui viennent de s'installer</title>
+<meta name="description" content="Apporta : chaque établissement de votre métier qui vient de se créer ou de reprendre un fonds, avec son dirigeant et un texte pour l'approcher. Amorce : 40 établissements vérifiés au registre, livrés sous 5 jours ouvrés, 290 € HT. Vous décidez qui contacter.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314524a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23ffffff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+/* ==================================================================
+   TEINTE DE MARQUE — justification du choix
+   Une seule teinte : le vert sapin profond #14524a (déclinaisons
+   #0d3b35 foncé · #eef4f2 très clair). Pourquoi celle-là :
+   1. CONFIANCE SOBRE — les verts profonds désaturés portent les codes
+      des maisons établies (banque privée, édition juridique) : sérieux
+      sans froideur, là où un bleu corporate serait interchangeable.
+   2. DISTINCTE des marques voisines de l'écosystème : ni orange, ni
+      bleu — aucune confusion possible avec les univers existants.
+   3. ACCESSIBLE — #14524a sur blanc ≈ 9:1, le texte courant #1e2a26
+      ≈ 15:1, le texte secondaire #4a5a55 ≈ 7:1 : AA (et AAA) partout,
+      y compris en petits corps.
+   Typographie : titres en serif (Georgia) = registre éditorial haut
+   de gamme ; texte courant en sans système = lisibilité, 0 dépendance.
+   ================================================================== */
+:root{
+  /* « only » (et pas « light » seul) neutralise l'Auto Dark Theme de Chrome Android,
+     qui inverserait algorithmiquement la palette et tous les contrastes calculés. */
+  color-scheme: only light;
+  --marque:#14524a;
+  --anneau:#14524a;
+  --marque-fonce:#0d3b35;
+  --marque-clair:#eef4f2;
+  --encre:#1e2a26;
+  --encre-douce:#4a5a55;
+  --filet:#dde5e2;
+  --fond:#ffffff;
+  --fond-doux:#f6f8f7;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6.5rem}
+body{font-family:var(--sans);color:var(--encre);background:var(--fond);line-height:1.65;font-size:1.0625rem;-webkit-font-smoothing:antialiased}
+.conteneur{max-width:66rem;margin:0 auto;padding:0 1.5rem}
+a{color:var(--marque)}
+/* L'anneau de focus hérite de --anneau : sur les sections vert sapin (.preuve, .contact)
+   il passe en blanc, sinon il serait #14524a sur #14524a — invisible (1,00:1). */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--anneau);outline-offset:3px;border-radius:2px}
+
+/* Accès rapide clavier */
+.saut{position:absolute;left:-999px;top:0;background:var(--marque);color:#fff;padding:.6rem 1rem;z-index:30}
+.saut:focus{left:1rem;top:1rem}
+
+/* En-tête */
+header.site{border-bottom:1px solid var(--filet);background:var(--fond)}
+.barre{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-top:1.4rem;padding-bottom:1.4rem;flex-wrap:wrap}
+.marque-nom{font-family:var(--serif);font-size:1.55rem;letter-spacing:.02em;color:var(--encre);text-decoration:none}
+.marque-nom .point{color:var(--marque)}
+nav.principale a{color:var(--encre-douce);text-decoration:none;font-size:.95rem;margin-left:1.4rem}
+nav.principale a:hover{color:var(--marque);text-decoration:underline;text-underline-offset:4px}
+
+/* Héros */
+.heros{padding:5.5rem 0 5rem;background:linear-gradient(180deg,var(--fond) 0%,var(--fond-doux) 100%)}
+.heros h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.15;max-width:22ch}
+.formule{margin-top:1.6rem;font-size:clamp(1.1rem,2.2vw,1.3rem);color:var(--marque-fonce);max-width:56ch;border-left:3px solid var(--marque);padding-left:1.1rem}
+.heros .detail{margin-top:1.4rem;color:var(--encre-douce);max-width:60ch}
+.actions{margin-top:2.4rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.bouton{display:inline-block;background:var(--marque);color:#fff;text-decoration:none;padding:.85rem 1.9rem;border-radius:4px;font-size:1rem;letter-spacing:.01em}
+.bouton:hover{background:var(--marque-fonce)}
+.lien-doux{color:var(--marque);text-decoration:none;font-size:.98rem}
+.lien-doux:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Sections */
+section.bloc{padding:4.5rem 0;border-top:1px solid var(--filet)}
+.etiquette{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--marque);margin-bottom:.9rem}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2;max-width:28ch}
+.intro-bloc{margin-top:1rem;color:var(--encre-douce);max-width:62ch}
+
+/* Cartes (3 temps · segments · offre) */
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.6rem}
+.carte{background:var(--fond);border:1px solid var(--filet);border-radius:6px;padding:1.8rem 1.6rem}
+.carte h3{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin-bottom:.7rem}
+.carte p{color:var(--encre-douce);font-size:.98rem}
+.numero{display:inline-block;font-family:var(--serif);font-size:1rem;color:var(--marque);border:1px solid var(--marque);border-radius:50%;width:2rem;height:2rem;line-height:2rem;text-align:center;margin-bottom:1rem}
+.fond-doux{background:var(--fond-doux)}
+.note-honnete{margin-top:2.2rem;color:var(--encre-douce);font-size:.98rem;max-width:62ch}
+
+/* Offre */
+.grille-offre{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2.6rem}
+.offre{border:1px solid var(--filet);border-radius:6px;padding:2rem 1.8rem;background:var(--fond)}
+.offre.principale{border-color:var(--marque);border-width:2px}
+.offre .cadre{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marque);margin-bottom:.6rem}
+.offre h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin-bottom:.4rem}
+.offre .prix{font-size:1.15rem;color:var(--marque-fonce);margin-bottom:1rem}
+.offre ul{list-style:none;margin-top:.4rem}
+.offre li{padding-left:1.4rem;position:relative;margin-bottom:.55rem;color:var(--encre-douce);font-size:.98rem}
+.offre li::before{content:"—";position:absolute;left:0;color:var(--marque)}
+.engagement{margin-top:2.4rem;background:var(--marque-clair);border-radius:6px;padding:1.5rem 1.8rem;max-width:100%}
+.engagement p{color:var(--marque-fonce);font-size:1.02rem}
+
+/* Contact */
+.contact{padding:5rem 0;background:var(--marque);color:#fff}
+.contact h2{color:#fff}
+.contact p{margin-top:1rem;max-width:58ch;color:#dceae6}
+.contact .bouton{background:#fff;color:var(--marque-fonce);margin-top:2rem}
+.contact .bouton:hover{background:var(--marque-clair)}
+
+/* Pied de page */
+footer.site{background:var(--fond-doux);border-top:1px solid var(--filet);padding:2.6rem 0;font-size:.92rem;color:var(--encre-douce)}
+footer.site nav{margin-bottom:1rem}
+footer.site a{color:var(--encre-douce)}
+footer.site a:hover{color:var(--marque)}
+footer.site nav a{margin-right:1.6rem}
+/* Navigation de pied : rattrape #pour-qui et #garanties, inatteignables depuis le menu.
+   Cibles tactiles à 44 px, et le seul chemin vers ces sections en mobile (nav repliée). */
+.nav-pied{display:flex;flex-wrap:wrap;gap:0 1.6rem;margin-bottom:1.4rem;padding-bottom:1.2rem;border-bottom:1px solid var(--filet)}
+.nav-pied a{margin-right:0;padding:.62rem 0;text-decoration:none}
+.nav-pied a:hover{text-decoration:underline;text-underline-offset:4px}
+.mention-tracage{margin-top:.8rem;font-size:.85rem}
+
+/* Réactif */
+@media (max-width:840px){
+  .grille,.grille-offre{grid-template-columns:1fr}
+  .heros{padding:3.5rem 0 3rem}
+  section.bloc{padding:3.2rem 0}
+  nav.principale{display:flex;flex-wrap:wrap;gap:.2rem .4rem}
+  nav.principale a{margin-left:0;margin-right:1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* En-tête collant — DESKTOP UNIQUEMENT.
+   En mobile la nav se replie sur 3 rangées (184 px à 320 px, soit 29 % du viewport) :
+   collante, elle mangerait l'écran à chaque défilement. D'où le garde min-width. */
+@media(min-width:840px){
+  header.site{position:sticky;top:0;z-index:20;background:var(--fond)}
+  .barre .bouton{padding:.5rem 1.15rem;font-size:.92rem;align-self:center}
+  .barre .ecrire{display:none}
+}
+/* Sous 840 px : la nav disparaît au profit d'un seul lien d'action.
+   L'en-tête passe de 184 px à ~74 px, et la cible tactile de 28 px à ~44 px. */
+@media(max-width:839px){
+  nav.principale{display:none}
+  .barre .bouton{display:none}
+  .barre{padding-top:1rem;padding-bottom:1rem}
+  .barre .ecrire{display:inline-block;padding:.55rem 0;font-size:1rem;color:var(--marque);text-decoration:none;font-weight:600}
+  .barre .ecrire:hover{text-decoration:underline;text-underline-offset:4px}
+}
+
+/* Anneau de focus lisible sur les deux sections vert sapin */
+.contact,.preuve{--anneau:#ffffff}
+
+/* Relances en flux, aux deux points de décision */
+.relance{margin-top:2.4rem}
+.preuve .bouton{background:#fff;color:var(--marque-fonce);margin-top:1.6rem}
+.preuve .bouton:hover{background:var(--marque-clair)}
+
+/* Héros : réassurance sous les actions + signature */
+.rassurance{margin-top:1rem;font-size:.92rem;color:var(--encre-douce);max-width:52ch}
+.porte-amorce{margin-top:1.8rem;padding:1rem 1.2rem;background:var(--marque-clair);border-left:3px solid var(--marque);max-width:58ch;font-size:.95rem;color:var(--encre-douce)}
+.porte-amorce strong{color:var(--encre);font-weight:600}
+.porte-amorce .montant{color:var(--marque-fonce);font-weight:700}
+.signature-heros{margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--filet);max-width:60ch;font-size:.95rem;color:var(--encre-douce)}
+.signature-heros strong{color:var(--encre);font-weight:600}
+
+/* Héros en mobile : le bouton passe au-dessus du pli sur tout le parc 320-393 px */
+@media(max-width:640px){
+  .heros{padding:2.4rem 0 3rem}
+  .heros .actions{flex-direction:column;align-items:stretch;gap:.75rem;margin-top:1.8rem}
+  .heros .bouton{display:block;width:100%;text-align:center;padding:1rem 1.5rem;font-size:1.05rem}
+  .heros .lien-doux{display:block;text-align:center;padding:.6rem 0}
+  .heros .detail{margin-top:1.8rem}
+}
+
+/* Note sous la grille tarifaire */
+.note-prix{max-width:60ch;margin:1.6rem auto 0;text-align:center;font-size:.94rem;color:var(--encre-douce)}
+
+/* ═══ LA PREUVE — fiche spécimen ═══ */
+.preuve{padding:5rem 0;background:var(--marque-fonce);color:#eef4f2}
+.preuve .cadre{color:#8fc4b9}
+.preuve h2{color:#fff}
+.preuve .amorce{color:#b9d4ce;max-width:58ch;margin-top:.9rem}
+.fiche{background:var(--fond);color:var(--encre);border-radius:6px;margin-top:2.6rem;
+       box-shadow:0 24px 60px -28px rgba(0,0,0,.55);overflow:hidden;max-width:52rem}
+.fiche-tete{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+            flex-wrap:wrap;padding:1.15rem 1.6rem;background:var(--marque-clair);
+            border-bottom:1px solid var(--filet)}
+.fiche-tete .quoi{font-family:var(--serif);font-size:1.15rem}
+.fiche-tete .quand{font-size:.82rem;color:var(--encre-douce);letter-spacing:.04em}
+.fiche-corps{padding:1.6rem}
+.ligne{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.85rem 0;
+       border-bottom:1px solid var(--filet)}
+.ligne:last-of-type{border-bottom:0}
+.ligne dt{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--encre-douce);padding-top:.15rem}
+.ligne dd{margin:0}
+.ligne .src{display:inline-block;font-size:.75rem;color:var(--marque);background:var(--marque-clair);
+            padding:.12rem .5rem;border-radius:3px;margin-left:.4rem;white-space:nowrap}
+.msg{background:var(--fond-doux);border-left:3px solid var(--marque);padding:1rem 1.2rem;
+     margin-top:1.2rem;font-size:.97rem;line-height:1.62}
+.msg p{margin:0 0 .6rem}.msg p:last-child{margin-bottom:0}
+.fiche-pied{padding:.85rem 1.6rem;background:var(--fond-doux);border-top:1px solid var(--filet);
+            font-size:.8rem;color:var(--encre-douce)}
+.preuve .apres{margin-top:2.2rem;color:#d6e7e3;max-width:56ch}
+.preuve .apres a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){.ligne{grid-template-columns:1fr;gap:.2rem}}
+
+/* ═══ QUI EST DERRIÈRE ═══ */
+.qui{padding:5rem 0}
+.qui-bloc{display:grid;grid-template-columns:8.5rem 1fr;gap:2.2rem;align-items:start;max-width:52rem}
+.qui-initiale{width:8.5rem;height:8.5rem;border-radius:50%;background:var(--marque-clair);
+              color:var(--marque);font-family:var(--serif);font-size:3.6rem;
+              display:flex;align-items:center;justify-content:center;line-height:1}
+.qui p{max-width:56ch;margin-bottom:1.05rem}
+.qui p:last-child{margin-bottom:0}
+.qui .franchise{margin-top:1.4rem;padding-left:1.1rem;border-left:3px solid var(--filet);
+                color:var(--encre-douce)}
+@media(max-width:640px){.qui-bloc{grid-template-columns:1fr;gap:1.4rem}
+  .qui-initiale{width:5.5rem;height:5.5rem;font-size:2.4rem}}
+
+/* ═══ OÙ NOUS SITUER — comparatif + arithmétique ═══ */
+.situer .carte{display:flex;flex-direction:column}
+.situer .carte.nous{border-color:var(--marque);border-width:2px}
+.situer .carte h3{margin-bottom:.2rem}
+.situer .carte .tarif{color:var(--marque-fonce);font-size:.95rem;margin-bottom:1.1rem;
+                      padding-bottom:1.1rem;border-bottom:1px solid var(--filet)}
+.situer dl{margin:0}
+.situer dt{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--encre-douce);margin-top:.9rem}
+.situer dd{margin:.15rem 0 0;font-size:.98rem;color:var(--encre)}
+.situer .carte:not(.nous) dd{color:var(--encre-douce)}
+.calcul{margin-top:3rem;border:1px solid var(--filet);border-radius:6px;overflow:hidden;max-width:52rem}
+.calcul-tete{background:var(--marque-clair);padding:1.15rem 1.6rem;border-bottom:1px solid var(--filet)}
+.calcul-tete h3{font-family:var(--serif);font-weight:400;font-size:1.2rem;color:var(--marque-fonce)}
+.calcul-corps{padding:1.6rem}
+.calcul table{width:100%;border-collapse:collapse;margin:1.2rem 0 .4rem;font-size:.98rem}
+.calcul th,.calcul td{text-align:left;padding:.62rem .4rem;border-bottom:1px solid var(--filet)}
+.calcul th{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--encre-douce);font-weight:400}
+.calcul td:last-child{font-family:var(--serif);font-size:1.05rem;color:var(--marque-fonce);white-space:nowrap}
+.calcul tr:last-child td{border-bottom:0}
+.calcul .apres-calcul{color:var(--encre-douce);font-size:.98rem;margin-top:1rem}
+
+/* ═══ CE QUI EST GARANTI ═══ */
+.garanties{padding:5rem 0;background:var(--fond-doux);border-top:1px solid var(--filet)}
+.liste-garanties{list-style:none;margin-top:2.4rem;max-width:56rem;display:grid;
+                 grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.liste-garanties li{background:var(--fond);border:1px solid var(--filet);border-left:3px solid var(--marque);
+                    border-radius:6px;padding:1.6rem}
+.liste-garanties strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem;
+                        margin-bottom:.6rem;color:var(--encre)}
+.liste-garanties p{color:var(--encre-douce);font-size:.98rem}
+.liste-garanties .article{display:inline-block;margin-top:.8rem;font-size:.75rem;color:var(--marque);
+                          background:var(--marque-clair);padding:.12rem .5rem;border-radius:3px}
+.contrepartie{margin-top:2.4rem;max-width:62ch;padding-left:1.1rem;border-left:3px solid var(--filet);
+              color:var(--encre-douce)}
+@media(max-width:840px){.liste-garanties{grid-template-columns:1fr}}
+
+/* ═══ QUESTIONS FRÉQUENTES ═══ */
+.faq{padding:5rem 0;border-top:1px solid var(--filet)}
+.faq .lot{margin-top:2.4rem;max-width:52rem;border-top:1px solid var(--filet)}
+.faq details{border-bottom:1px solid var(--filet)}
+.faq summary{cursor:pointer;padding:1.15rem 2.4rem 1.15rem 0;position:relative;list-style:none;
+             font-size:1.05rem;color:var(--encre)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.4rem;top:1rem;color:var(--marque);
+                    font-size:1.35rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq summary:hover{color:var(--marque)}
+.faq details > div{padding:0 0 1.4rem;color:var(--encre-douce);max-width:60ch}
+.faq details > div p{margin-bottom:.8rem}
+.faq details > div p:last-child{margin-bottom:0}
+
+/* Amorce au premier écran (21/09) : à qui, quoi, combien, sans défiler */
+.pour-qui-heros{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marque);margin-bottom:.9rem;font-weight:600}
+.carte-amorce{margin-top:1.8rem;max-width:34rem;background:#fff;border:1px solid var(--marque);border-radius:10px;padding:1.4rem 1.5rem 1.5rem;box-shadow:0 18px 40px -28px rgba(13,59,53,.45)}
+.carte-amorce .carte-nom{font-family:var(--serif);font-size:1.35rem;color:var(--encre)}
+.carte-amorce .carte-prix{margin-top:.2rem;font-size:1.05rem;color:var(--marque);font-weight:600}
+.carte-amorce ul{margin:1rem 0 0;padding-left:1.1rem}
+.carte-amorce li{margin:.45rem 0;color:var(--encre-douce);line-height:1.5}
+.carte-amorce .actions{margin-top:1.3rem}
+.grille-offre.une{grid-template-columns:1fr;max-width:40rem}
+.apres-amorce{max-width:60ch;margin:1.4rem 0 0;color:var(--encre-douce);font-size:.97rem}
+</style>
+<link rel="canonical" href="https://apporta.fr/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Melvil Burri-Brand">
+<meta name="theme-color" content="#14524a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apporta">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://apporta.fr/">
+<meta property="og:title" content="Apporta, le relevé des entreprises qui viennent de s'installer">
+<meta property="og:description" content="Chaque établissement de votre métier qui vient de se créer ou de reprendre un fonds, avec son dirigeant et un texte pour l'approcher. Amorce : 40 établissements vérifiés au registre, livrés sous 5 jours ouvrés, 290 € HT.">
+<meta property="og:image" content="https://apporta.fr/og-apporta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Apporta, le relevé des entreprises qui viennent de s'installer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Apporta, le relevé des entreprises qui viennent de s'installer">
+<meta name="twitter:description" content="Chaque établissement de votre métier qui vient de se créer ou de reprendre un fonds, avec son dirigeant et un texte pour l'approcher. Amorce : 40 établissements vérifiés au registre, livrés sous 5 jours ouvrés, 290 € HT.">
+<meta name="twitter:image" content="https://apporta.fr/og-apporta.png">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "@id":"https://apporta.fr/#apporta",
+  "name":"Apporta",
+  "description":"Relevé d'entreprises françaises tout juste créées ou ayant repris un fonds, dans le métier et la zone d'un fournisseur B2B : dirigeant identifié au registre national des entreprises, motif et date sourcés, texte d'approche rédigé pour le métier du client. Le client contacte lui-même, sous son nom.",
+  "url":"https://apporta.fr/",
+  "email":"contact@apporta.fr",
+  "areaServed":{"@type":"Country","name":"France"},
+  "serviceType":"Relevé et qualification d'entreprises nouvellement créées ou reprises, pour la prospection B2B",
+  "brand":{"@type":"Brand","name":"Apporta"},
+  "parentOrganization":{"@type":"Organization","name":"Permea"},
+  "provider":{
+    "@type":"Person",
+    "name":"Melvil Burri-Brand",
+    "jobTitle":"Fondateur"
+  },
+  "knowsLanguage":"fr",
+  "offers":[{
+    "@type":"Offer",
+    "name":"Apporta Amorce",
+    "description":"40 établissements récemment créés ou ayant repris un fonds, correspondant au métier et à la zone du client, chacun avec son annonce datée au Bulletin officiel, vérifiés au registre national des entreprises, avec le dirigeant inscrit au registre et un texte d'approche rédigé pour le métier du client.",
+    "priceCurrency":"EUR",
+    "price":"290",
+    "priceSpecification":{"@type":"PriceSpecification","price":"290","priceCurrency":"EUR","valueAddedTaxIncluded":false},
+    "availability":"https://schema.org/InStock"
+  }]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://apporta.fr/#faq",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Qui contacte les établissements, vous ou moi ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vous. Apporta livre le relevé et les textes d’approche ; il ne vous met jamais en contact avec vos futurs clients à votre place, pas de standardiste, pas d’envoi automatique en votre nom. Vous appelez ou vous écrivez vous-même, avec vos mots, quand vous voulez, dans l’ordre qui vous arrange."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "D’où viennent vos données, et est-ce conforme au RGPD ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De sources publiques exclusivement : le Bulletin officiel des annonces civiles et commerciales pour les créations et les reprises de fonds, et le registre national des entreprises pour vérifier chaque établissement et son dirigeant. Aucun annuaire payant, aucune donnée de réseau social, aucun email deviné. Vous êtes responsable du traitement de votre prospection ; nous sommes votre sous-traitant pour constituer le relevé, sur vos instructions, avec un engagement écrit de minimisation et de suppression de nos copies 30 jours après la livraison. Toute personne concernée peut s’opposer à votre prospection à tout moment, gratuitement et sans justification (article 14 du RGPD), c’est à vous de l’en informer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pourquoi ces établissements et pas d’autres ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Parce qu’ils viennent de se créer ou de reprendre un fonds : c’est le moment où une entreprise choisit ses fournisseurs, avant que le compte ne soit pris ailleurs. Tous les établissements du relevé portent une annonce datée, publiée au Bulletin officiel : ce sont les plus récents de votre métier dans votre zone. Dans une zone peu dense, les quarante peuvent couvrir plusieurs mois de créations et de reprises ; nous vous le disons avant le devis, et vous pouvez élargir la zone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Que se passe-t-il si vous ne trouvez pas 40 établissements dans ma zone ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nous vous le signalons avant la livraison, et vous proposons soit d’élargir la zone demandée, soit de livrer le nombre trouvé avec un remboursement au prorata. C’est écrit dans les conditions jointes au devis."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Suis-je seul sur mon métier et ma zone ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui, pendant les 60 jours qui suivent la livraison de votre Amorce, et aussi longtemps que vous recevez un relevé chaque mois si vous continuez : nous ne livrons pas le même métier, dans le même département, à quelqu’un d’autre. Une exclusivité par métier et par zone, pas par entreprise précise, deux fournisseurs de matériaux différents dans deux départements différents restent chacun exclusifs chez eux."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Combien de temps pour recevoir mon relevé ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "5 jours ouvrés à compter de la réception du devis signé et du règlement. Pas d’atelier de démarrage à caler, pas de chauffe de boîte mail à attendre : le relevé est un livrable, pas un service qui démarre."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Et après l’Amorce ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Si le relevé vous sert, nous pouvons vous livrer les nouveaux établissements chaque mois, sur la même zone. Le tarif se fixe avec vous après l’Amorce, selon le volume : jamais avant, jamais à l’aveugle. Si vous poursuivez dans les 30 jours, les 290 € de l’Amorce sont déduits."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Que garantissez-vous, et que ne garantissez-vous pas ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nous garantissons que chaque établissement du relevé était actif au registre national des entreprises à la date de livraison, et que chaque information (dirigeant, date, motif) porte sa source, vérifiable par vous. Nous ne garantissons ni l’exactitude de ce que les tiers publient au-delà, ni qu’un établissement deviendra votre client : ça reste votre métier, pas le nôtre."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="saut" href="#principal">Aller au contenu</a>
+
+<header class="site">
+  <div class="conteneur barre">
+    <a class="marque-nom" href="/">Apporta<span class="point">.</span></a>
+    <nav class="principale" aria-label="Navigation principale"><a href="#offre">L'Amorce</a><a href="#preuve">Un exemple</a><a href="#methode">Comment</a><a href="#pour-qui">Pour qui</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
+    <a class="ecrire" href="mailto:contact@apporta.fr">Écrire&nbsp;&#8594;</a>
+    <a class="bouton" href="mailto:contact@apporta.fr">Écrivez-nous</a>
+  </div>
+</header>
+
+<main id="principal">
+
+  <!-- ─────────────── HÉROS ─────────────── -->
+  <section class="heros">
+    <div class="conteneur">
+      <p class="pour-qui-heros">Pour les fournisseurs des commerces et des artisans</p>
+      <h1>Les entreprises qui viennent de s'installer dans votre zone.</h1>
+      <p class="formule">Chaque semaine, des commerces et des artisans ouvrent ou changent de mains près de chez vous, et choisissent leurs fournisseurs dans les premières semaines. Apporta vous livre les quarante plus récents de votre clientèle, vérifiés, avec ce qu'il faut leur dire.</p>
+      <div class="carte-amorce" id="amorce">
+        <p class="carte-nom">Apporta Amorce</p>
+        <p class="carte-prix">290&nbsp;€ HT, une fois</p>
+        <ul>
+          <li><strong>40 établissements</strong> de votre clientèle, créés ou rachetés récemment dans votre zone</li>
+          <li>Pour chacun&nbsp;: le dirigeant, l'adresse, la date, le téléphone quand il est public</li>
+          <li>Le texte pour les appeler ou leur écrire, rédigé pour votre métier</li>
+          <li>Livré sous <strong>5&nbsp;jours ouvrés</strong>, vérifié au registre national des entreprises</li>
+        </ul>
+        <div class="actions">
+          <a class="bouton" href="mailto:contact@apporta.fr?subject=Apporta%20Amorce&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20commander%20une%20Amorce%20%28290%20%E2%82%AC%20HT%2C%2040%20%C3%A9tablissements%20v%C3%A9rifi%C3%A9s%20et%20les%20textes%20d%27approche%2C%20sous%205%20jours%20ouvr%C3%A9s%29.%0A%0ACe%20que%20je%20vends%20%3A%20%0A%C3%80%20qui%20%28m%C3%A9tier%29%20%3A%20%0AMa%20zone%20%28d%C3%A9partements%29%20%3A%20%0A">Commander une Amorce</a>
+          <a class="lien-doux" href="#preuve">Voir une ligne du relevé&nbsp;↓</a>
+        </div>
+      </div>
+      <p class="signature-heros"><strong>Melvil Burri-Brand</strong>, indépendant à Lyon, <a href="#qui">une personne, pas une agence</a>.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────── CONCRÈTEMENT ─────────────── -->
+  <section class="preuve" id="preuve">
+    <div class="conteneur">
+      <p class="cadre">Concrètement</p>
+      <h2>Voici ce qu'une ligne du relevé contient.</h2>
+      <p class="amorce">Tout le monde promet des « prospects qualifiés ». Le plus simple est de vous montrer un établissement tel que nous le vérifions, et le texte tel qu'il est écrit pour votre métier, avant que vous n'ayez à nous croire.</p>
+
+      <article class="fiche">
+        <div class="fiche-tete">
+          <span class="quoi">Établissement du relevé, exemple</span>
+          <span class="quand">Client fictif&nbsp;: un grossiste en farine et matières premières de boulangerie</span>
+        </div>
+        <div class="fiche-corps">
+          <dl>
+            <div class="ligne"><dt>Entreprise</dt>
+              <dd><strong>Boulangerie La Corbeille Dorée</strong>, boulangerie-pâtisserie, Bourg-en-Bresse (01)<span class="src">registre national des entreprises</span></dd></div>
+            <div class="ligne"><dt>Le signal</dt>
+              <dd>Création d'entreprise publiée il y a 9&nbsp;jours, activité déclarée « boulangerie-pâtisserie ».<span class="src">BODACC, daté</span><br><span style="color:var(--encre-douce);font-size:.9rem">Un commerce qui vient d'ouvrir choisit son fournisseur de farine dans les toutes premières semaines&nbsp;; après, le compte est pris ailleurs.</span></dd></div>
+            <div class="ligne"><dt>Dirigeant</dt>
+              <dd>Gérant, tel qu'inscrit au registre national des entreprises.<span class="src">registre</span><br><span style="color:var(--encre-douce);font-size:.9rem">Quand le dirigeant n'est pas identifiable publiquement, nous le disons, la ligne reste dans le relevé si le signal et l'activité correspondent.</span></dd></div>
+            <div class="ligne"><dt>L'angle</dt>
+              <dd>Le pétrin tourne dès la première fournée&nbsp;: c'est le moment où un fournisseur de farine se cale, pas trois mois plus tard.</dd></div>
+          </dl>
+          <div class="msg">
+            <p style="font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--encre-douce)">Texte d'approche préparé pour ce métier, à dire ou à écrire, avec vos mots</p>
+            <p>« Bonjour, ici votre prénom, de votre minoterie. Je vois que vous venez d'ouvrir la Corbeille Dorée à Bourg-en-Bresse&nbsp;: félicitations. Je vous appelle simplement parce que nous fournissons la farine aux boulangers du secteur, et qu'au démarrage il faut une farine à caler et un fournisseur qui décroche quand le pétrin tourne mal. Sur quelle farine travaillez-vous en ce moment, et qu'est-ce qui vous manque&nbsp;? »</p>
+          </div>
+        </div>
+        <div class="fiche-pied">Exemple reconstitué à des fins d'illustration, <strong>l'entreprise, le client et la personne sont fictifs</strong>. Sur un vrai relevé, chaque ligne porte sa source, vérifiable une par une, et chaque texte est à vous&nbsp;: vous l'envoyez avec vos mots, sous votre nom, quand vous voulez.</div>
+      </article>
+
+      <p class="apres">Le relevé complet tient dans un tableur&nbsp;: quarante lignes, une par établissement, chacune avec sa source. Une page de synthèse résume la zone et les métiers trouvés. Vous triez, vous appelez dans l'ordre qui vous arrange, rien ne part sans vous.</p>
+      <p><a class="bouton" href="mailto:contact@apporta.fr?subject=Ma%20cible&amp;body=Bonjour%2C%0A%0ACe%20que%20je%20vends%20%3A%20%0A%C3%80%20qui%20%28m%C3%A9tier%29%20%3A%20%0AMa%20zone%20%28d%C3%A9partements%29%20%3A%20%0A">Parlons de votre cible</a></p>
+    </div>
+  </section>
+
+  <!-- ─────────────── LA MÉTHODE ─────────────── -->
+  <section class="bloc" id="methode">
+    <div class="conteneur">
+      <p class="etiquette">La méthode</p>
+      <h2>Un relevé vérifié, pas une base achetée.</h2>
+      <div class="grille">
+        <article class="carte">
+          <span class="numero" aria-hidden="true">1</span>
+          <h3>Vous définissez votre cible</h3>
+          <p>Le métier que vous fournissez, la clientèle que ça vise, et la zone&nbsp;: un ou plusieurs départements. Cinq minutes suffisent&nbsp;; c'est écrit sur le devis avant tout règlement.</p>
+        </article>
+        <article class="carte">
+          <span class="numero" aria-hidden="true">2</span>
+          <h3>Nous croisons les sources</h3>
+          <p>Le Bulletin officiel des annonces civiles et commerciales pour repérer les créations et les reprises de fonds, le registre national des entreprises pour vérifier que chaque établissement est actif et en identifier le dirigeant. Une liste vivante, constituée pour vous, pas un annuaire figé au jour de son édition.</p>
+        </article>
+        <article class="carte">
+          <span class="numero" aria-hidden="true">3</span>
+          <h3>Nous rédigeons les textes</h3>
+          <p>Un texte à dire au téléphone, un pour le répondeur, un mail, écrits pour votre métier, pas un modèle générique. À vous de les dire avec vos mots, quand vous voulez.</p>
+        </article>
+      </div>
+      <p class="note-honnete">Le relevé est livré une fois, sous 5&nbsp;jours ouvrés. Il ne comporte ni envoi, ni relance, ni suivi&nbsp;: c'est vous qui contactez, à votre rythme, sous votre nom.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────── POUR QUI ─────────────── -->
+  <section class="bloc fond-doux" id="pour-qui">
+    <div class="conteneur">
+      <p class="etiquette">Pour qui</p>
+      <h2>Les fournisseurs B2B dont les clients se décident tôt.</h2>
+      <p class="intro-bloc">Vous vendez à des professionnels, et vos clients choisissent leur fournisseur dans les toutes premières semaines de leur activité, au moment où ils s'installent, pas trois ans plus tard. C'est ce moment-là qu'Apporta repère pour vous.</p>
+      <div class="grille">
+        <article class="carte">
+          <h3>Alimentaire et restauration</h3>
+          <p>Grossistes en boissons, en produits alimentaires, meunerie, équipement pour cuisines professionnelles&nbsp;: nous repérons les créations et les reprises de boulangeries, restaurants, commerces alimentaires et hôtels, avant que leurs comptes fournisseurs ne soient calés.</p>
+        </article>
+        <article class="carte">
+          <h3>Matériaux et fournitures du bâtiment</h3>
+          <p>Plomberie-chauffage, matériel électrique, matériaux, location de matériel de chantier&nbsp;: une entreprise du bâtiment qui vient de s'installer ouvre ses comptes fournisseurs avant son premier chantier. Nous repérons ces créations et ces reprises dans votre zone.</p>
+        </article>
+        <article class="carte">
+          <h3>Équipement des commerces et garages</h3>
+          <p>Froid commercial, agencement de commerces, produits professionnels de coiffure et de beauté, pièces automobiles&nbsp;: un commerce ou un garage qui vient de reprendre un fonds a des choix à faire dans les premières semaines. Nous repérons ces reprises et ces créations.</p>
+        </article>
+      </div>
+      <p class="note-honnete">Apporta n'est pas fait pour vous si vous vendez aux particuliers, ou si vos clients ne se décident jamais dans les semaines qui suivent leur création. Dans le doute, <a href="mailto:contact@apporta.fr?subject=Ma%20cible&amp;body=Bonjour%2C%0A%0ACe%20que%20je%20vends%20%3A%20%0A%C3%80%20qui%20%28m%C3%A9tier%29%20%3A%20%0AMa%20zone%20%28d%C3%A9partements%29%20%3A%20%0A">écrivez-nous quand même</a>&nbsp;: nous vous le dirons franchement dès le premier échange.</p>
+    </div>
+  </section>
+
+
+  <!-- ─────────────── L'OFFRE ─────────────── -->
+  <section class="bloc" id="offre">
+    <div class="conteneur">
+      <p class="etiquette">L'offre</p>
+      <h2>Une seule offre pour commencer&nbsp;: l'Amorce.</h2>
+      <div class="grille-offre une">
+        <article class="offre principale">
+          <h3>Apporta Amorce</h3>
+          <p class="prix">290&nbsp;€ HT, une fois</p>
+          <ul>
+            <li>40 établissements de votre métier, créés ou repris récemment, vérifiés au registre national des entreprises.</li>
+            <li><strong>Chacun avec son annonce datée au Bulletin officiel</strong>, création ou reprise de fonds : ce sont les plus récents de votre zone. Dans une zone peu dense, les quarante peuvent couvrir plusieurs mois ; nous vous le disons avant le devis.</li>
+            <li>Pour chaque établissement&nbsp;: le dirigeant inscrit au registre, l'adresse, la date et le motif, et la source de chaque information.</li>
+            <li>Un texte d'approche par canal (téléphone, répondeur, mail), rédigé pour votre métier.</li>
+            <li>Livré sous 5&nbsp;jours ouvrés, en tableur et en page de synthèse. Vous jugez sur pièces.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note-prix">Prix hors taxes&nbsp;; TVA non applicable, art. 293&nbsp;B du CGI. Paiement par virement, à la commande.</p>
+      <div class="engagement">
+        <p>Exclusivité par métier et par département&nbsp;: pendant les 60&nbsp;jours qui suivent la livraison, nous ne livrons pas votre métier, dans vos départements, à un autre fournisseur.</p>
+      </div>
+      <p class="apres-amorce">Et ensuite&nbsp;? Si le relevé vous sert, nous pouvons vous livrer les nouveaux chaque mois. On en parle après l'Amorce, jamais avant&nbsp;; si vous poursuivez dans les 30&nbsp;jours, les 290&nbsp;€ sont déduits.</p>
+      <div class="actions relance">
+        <a class="bouton" href="mailto:contact@apporta.fr?subject=Apporta%20Amorce&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20commander%20une%20Amorce%20%28290%20%E2%82%AC%20HT%2C%2040%20%C3%A9tablissements%20v%C3%A9rifi%C3%A9s%20et%20les%20textes%20d%27approche%2C%20sous%205%20jours%20ouvr%C3%A9s%29.%0A%0ACe%20que%20je%20vends%20%3A%20%0A%C3%80%20qui%20%28m%C3%A9tier%29%20%3A%20%0AMa%20zone%20%28d%C3%A9partements%29%20%3A%20%0A">Commander une Amorce à 290&nbsp;€&nbsp;HT</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─────────────── CE QUI EST GARANTI ─────────────── -->
+  <section class="garanties" id="garanties">
+    <div class="conteneur">
+      <p class="etiquette">Nos engagements</p>
+      <h2>Ce que nous garantissons, et ce que nous ne garantissons pas.</h2>
+      <p class="intro-bloc">Trois engagements, écrits dans les conditions jointes au devis. Vous pouvez nous les opposer.</p>
+
+      <ul class="liste-garanties">
+        <li>
+          <strong>Vous savez d'où vient chaque ligne</strong>
+          <p>Chaque établissement porte sa source (Bulletin officiel, registre national des entreprises), vérifiable par vous avant tout appel. Aucune donnée reconstituée, aucun email deviné.</p>
+          <span class="article">Écrit aux conditions</span>
+        </li>
+        <li>
+          <strong>Vous êtes seul sur votre métier et votre zone</strong>
+          <p>Pendant les 60 jours qui suivent la livraison, nous ne livrons pas votre métier, dans vos départements, à un autre fournisseur.</p>
+          <span class="article">Écrit au devis</span>
+        </li>
+        <li>
+          <strong>Si nous ne trouvons pas 40 établissements, vous êtes remboursé au prorata</strong>
+          <p>Ou nous vous proposons d'élargir la zone avant la livraison, jamais un relevé incomplet livré sans le dire.</p>
+          <span class="article">Écrit aux conditions</span>
+        </li>
+      </ul>
+
+      <p class="contrepartie">Ce que nous ne garantissons pas, et nous préférons l'écrire noir sur blanc&nbsp;: ni réponse, ni rendez-vous, ni vente. Le relevé est un point de départ vérifié&nbsp;; la conversation avec chaque établissement reste la vôtre, et nous ne la contrôlons pas.</p>
+      <p class="relance"><a class="bouton" href="mailto:contact@apporta.fr?subject=Ma%20cible&amp;body=Bonjour%2C%0A%0ACe%20que%20je%20vends%20%3A%20%0A%C3%80%20qui%20%28m%C3%A9tier%29%20%3A%20%0AMa%20zone%20%28d%C3%A9partements%29%20%3A%20%0A">Parlons de votre cible</a></p>
+    </div>
+  </section>
+
+  <!-- ─────────────── QUI EST DERRIÈRE ─────────────── -->
+  <section class="qui" id="qui">
+    <div class="conteneur">
+      <p class="cadre">Qui est derrière</p>
+      <h2>Une personne, pas une agence.</h2>
+      <div class="qui-bloc">
+        <div class="qui-initiale" aria-hidden="true">M</div>
+        <div>
+          <p>Apporta est conçu et opéré par <strong>Melvil Burri-Brand</strong>, indépendant, à Lyon. C'est moi qui vérifie chaque établissement du relevé au registre national des entreprises, qui rédige les textes d'approche, et qui vous livre le résultat sous 5&nbsp;jours ouvrés.</p>
+          <p>Le moteur qui croise le Bulletin officiel et le registre est le nôtre. L'automatisation fait le gros du travail (repérer les annonces, vérifier chaque établissement au registre, préparer une première version des textes), et c'est ce qui permet ce prix. Ce qui vous est livré, en revanche, a toujours été relu par un humain avant de partir.</p>
+          <p class="franchise">Ce que je ne fais pas&nbsp;: je ne vous mets jamais en contact avec vos futurs clients à votre place, pas de standardiste, pas d'envoi automatique en votre nom. Le relevé et les textes sont à vous&nbsp;; je ne prends aucune commission sur ce qu'ils vous rapportent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─────────────── QUESTIONS FRÉQUENTES ─────────────── -->
+  <section class="faq" id="questions">
+    <div class="conteneur">
+      <p class="etiquette">Questions fréquentes</p>
+      <h2>Ce qu'on nous demande avant de commander.</h2>
+      <div class="lot">
+        <details>
+          <summary>Qui contacte les établissements, vous ou moi&nbsp;?</summary>
+          <div>
+            <p>Vous. Apporta livre le relevé et les textes d&rsquo;approche&nbsp;; il ne vous met jamais en contact avec vos futurs clients à votre place, pas de standardiste, pas d&rsquo;envoi automatique en votre nom.</p>
+            <p>Vous appelez ou vous écrivez vous-même, avec vos mots, quand vous voulez, dans l&rsquo;ordre qui vous arrange.</p>
+          </div>
+        </details>
+        <details>
+          <summary>D&rsquo;où viennent vos données, et est-ce conforme au RGPD&nbsp;?</summary>
+          <div>
+            <p>De sources publiques exclusivement&nbsp;: le Bulletin officiel des annonces civiles et commerciales pour les créations et les reprises de fonds, et le registre national des entreprises pour vérifier chaque établissement et son dirigeant. Aucun annuaire payant, aucune donnée de réseau social, aucun email deviné.</p>
+            <p>Vous êtes responsable du traitement de votre prospection&nbsp;; nous sommes votre sous-traitant pour constituer le relevé, sur vos instructions, avec un engagement écrit de minimisation et de suppression de nos copies 30&nbsp;jours après la livraison. Toute personne concernée peut s&rsquo;opposer à votre prospection à tout moment, gratuitement et sans justification (article&nbsp;14 du RGPD), c&rsquo;est à vous de l&rsquo;en informer.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Pourquoi ces établissements et pas d&rsquo;autres&nbsp;?</summary>
+          <div>
+            <p>Parce qu&rsquo;ils viennent de se créer ou de reprendre un fonds&nbsp;: c&rsquo;est le moment où une entreprise choisit ses fournisseurs, avant que le compte ne soit pris ailleurs.</p>
+            <p>Tous les établissements du relevé portent une annonce datée, publiée au Bulletin officiel : ce sont les plus récents de votre métier dans votre zone. Dans une zone peu dense, les quarante peuvent couvrir plusieurs mois de créations et de reprises ; nous vous le disons avant le devis, et vous pouvez élargir la zone.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Que se passe-t-il si vous ne trouvez pas 40&nbsp;établissements dans ma zone&nbsp;?</summary>
+          <div>
+            <p>Nous vous le signalons avant la livraison, et vous proposons soit d&rsquo;élargir la zone demandée, soit de livrer le nombre trouvé avec un remboursement au prorata. C&rsquo;est écrit dans les conditions jointes au devis.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Suis-je seul sur mon métier et ma zone&nbsp;?</summary>
+          <div>
+            <p>Oui, pendant les 60&nbsp;jours qui suivent la livraison de votre Amorce, et aussi longtemps que vous recevez un relevé chaque mois si vous continuez&nbsp;: nous ne livrons pas le même métier, dans le même département, à quelqu&rsquo;un d&rsquo;autre.</p>
+            <p>Une exclusivité par métier et par zone, pas par entreprise précise&nbsp;: deux fournisseurs de matériaux différents, dans deux départements différents, restent chacun exclusifs chez eux.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Combien de temps pour recevoir mon relevé&nbsp;?</summary>
+          <div>
+            <p>5&nbsp;jours ouvrés à compter de la réception du devis signé et du règlement. Pas d&rsquo;atelier de démarrage à caler, pas de chauffe de boîte mail à attendre&nbsp;: le relevé est un livrable, pas un service qui démarre.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Et après l&rsquo;Amorce&nbsp;?</summary>
+          <div class="reponse">
+            <p>Si le relevé vous sert, nous pouvons vous livrer les nouveaux établissements chaque mois, sur la même zone. Le tarif se fixe avec vous après l&rsquo;Amorce, selon le volume&nbsp;: jamais avant, jamais à l&rsquo;aveugle. Si vous poursuivez dans les 30&nbsp;jours, les 290&nbsp;€ de l&rsquo;Amorce sont déduits.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Que garantissez-vous, et que ne garantissez-vous pas&nbsp;?</summary>
+          <div>
+            <p>Nous garantissons que chaque établissement du relevé était actif au registre national des entreprises à la date de livraison, et que chaque information (dirigeant, date, motif) porte sa source, vérifiable par vous.</p>
+            <p>Nous ne garantissons ni l&rsquo;exactitude de ce que les tiers publient au-delà, ni qu&rsquo;un établissement deviendra votre client&nbsp;: ça reste votre métier, pas le nôtre.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── CONTACT ─────────────── -->
+  <section class="contact" id="contact">
+    <div class="conteneur">
+      <h2>Parlons de votre cible.</h2>
+      <p>Un email suffit. Dites-nous ce que vous vendez, à qui, et votre zone&nbsp;: nous vous répondons avec un avis franc, y compris si Apporta n'est pas fait pour vous.</p>
+      <a class="bouton" href="mailto:contact@apporta.fr">contact@apporta.fr</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="conteneur">
+    <nav class="nav-pied" aria-label="Sections du site">
+      <a href="#preuve">Concrètement</a>
+      <a href="#methode">La méthode</a>
+      <a href="#pour-qui">Pour qui</a>
+      <a href="#offre">L'offre</a>
+      <a href="#garanties">Nos engagements</a>
+      <a href="#questions">Questions</a>
+      <a href="#qui">Qui je suis</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <nav aria-label="Liens légaux">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/information-prospection">Données personnelles &amp; prospection</a>
+    </nav>
+    <p>© 2026 Apporta, Melvil Burri-Brand, Lyon · Tous droits réservés.</p>
+    <p class="mention-tracage">Ce site ne dépose aucun cookie et n'utilise aucun traceur.</p>
+  </div>
+</footer>
+</body>
+</html>
